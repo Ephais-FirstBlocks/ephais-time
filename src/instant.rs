@@ -447,14 +447,9 @@ impl TimeZone {
         }
         #[cfg(not(unix))]
         {
-            let tz = JiffTimeZone::try_system()
-                .map_err(|e| TimeError::SystemTimeZoneUnavailable(e.to_string()))?;
-            if tz.is_unknown() {
-                return Err(TimeError::SystemTimeZoneUnavailable(
-                    "system time zone resolved to unknown".into(),
-                ));
-            }
-            Ok(Self { inner: tz })
+            Err(TimeError::SystemTimeZoneUnavailable(
+                "dynamic system time zone lookup is only supported on Unix".into(),
+            ))
         }
     }
 

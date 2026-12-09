@@ -11,4 +11,4 @@ keywords = ["time", "timezone", "utc", "rfc3339", "calendar"]
 categories = ["date-and-time"]
 
 [dependencies]
-jiff = "0.2"
+jiff = { version = "0.2", default-features = false, features = ["std", "tz-fat", "tzdb-bundle-always", "tzdb-zoneinfo", "perf-inline"] }

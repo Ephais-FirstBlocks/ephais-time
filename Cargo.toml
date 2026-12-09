@@ -1,0 +1,14 @@
+[package]
+name = "ephais-time"
+version = "0.1.0"
+authors = ["vincent@ephais.eu"]
+edition = "2024"
+description = "Timezone-safe UTC instant, civil calendar, and local display primitives for Ephais Rust projects"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Ephais-FirstBlocks/ephais-time"
+readme = "README.md"
+keywords = ["time", "timezone", "utc", "rfc3339", "calendar"]
+categories = ["date-and-time"]
+
+[dependencies]
+jiff = "0.2"

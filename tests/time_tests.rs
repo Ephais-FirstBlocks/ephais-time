@@ -213,3 +213,17 @@ fn fixed_clock_and_system_tz_and_bounds() {
         .format_local_dmy_hms(&sys_tz)
         .unwrap();
 }
+
+#[test]
+fn civil_date_days_math_never_panics_at_the_ends_of_the_calendar() {
+    // Midnight of these dates lies outside the instant range (9999-12-30T22:00Z
+    // at the top): the day count must still be given, never a panic.
+    let top = CivilDate::new(9999, 12, 31).unwrap();
+    assert_eq!(top.to_unix_days(), 2_932_896);
+    let bottom = CivilDate::new(-9999, 1, 1).unwrap();
+    assert_eq!(bottom.to_unix_days(), -4_371_587);
+    assert!(top.add_days(1).is_err());
+    // The date of the latest instant converts back too.
+    let last = UtcInstant::from_unix_secs(253_402_207_200).unwrap();
+    assert_eq!(last.utc_date().to_unix_days(), 2_932_895);
+}

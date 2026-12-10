@@ -297,12 +297,15 @@ impl CivilDate {
     }
 
     /// Converts this date into whole days since `1970-01-01`.
+    ///
+    /// Counted on the calendar, not through an instant: the midnight of the
+    /// first and last dates (`-9999-01-01`, `9999-12-31`) lies outside the
+    /// instant range, and their day count is still exact.
     pub fn to_unix_days(self) -> i64 {
-        let dt = JiffDateTime::from_parts(self.to_jiff(), JiffTime::MIN);
-        let ts = JiffTimeZone::UTC
-            .to_timestamp(dt)
-            .expect("CivilDate invariant fits in Timestamp");
-        ts.as_second().div_euclid(SECS_PER_DAY)
+        let span = JiffDate::constant(1970, 1, 1)
+            .until(self.to_jiff())
+            .expect("a day difference between two valid dates always fits");
+        i64::from(span.get_days())
     }
 
     /// Adds `days` (positive or negative) to this date.

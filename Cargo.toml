@@ -1,6 +1,6 @@
 [package]
 name = "ephais-time"
-version = "0.1.0"
+version = "0.1.2"
 authors = ["vincent@ephais.eu"]
 edition = "2024"
 description = "Timezone-safe UTC instant, civil calendar, and local display primitives for Ephais Rust projects"
